@@ -1,0 +1,14 @@
+{
+  "schema": "specialist.evidence.v2",
+  "as_of": "2026-12-05",
+  "native": {
+    "title": "Native OpenSSL certificate discovery",
+    "scope": "RSA and ECDSA certificates generated and classified in an isolated lab.",
+    "source_sha": "6588846cc09a594be3cf1cbc14b1e9c7a7d94b5f",
+    "run_id": "47510847505",
+    "run_url": "https://github.com/Noetfield-Systems/PQC-ENGINEERING/actions/runs/47510847505",
+    "conclusion": "success",
+    "production_qualified": false
+  },
+  "limitations": "Bounded local qualification; competitor parity, live deployment, customer acceptance and revenue not established."
+}
