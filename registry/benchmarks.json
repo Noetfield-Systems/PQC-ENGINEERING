@@ -1,0 +1,40 @@
+{
+  "schema": "specialist.benchmark.v2",
+  "as_of": "2026-12-05",
+  "references": [
+    {
+      "name": "PQCA CBOMkit architecture",
+      "url": "https://pqca.org/blog/2026/pqca-cbomkit-architecture/",
+      "capability": "Detection rules and asset model; reuse rather than invent scanner",
+      "measured_parity": null
+    },
+    {
+      "name": "NIST migration",
+      "url": "https://pages.nist.gov/nccoe-migration-post-quantum-cryptography/",
+      "capability": "Inventory, cryptographic risk and migration",
+      "measured_parity": null
+    },
+    {
+      "name": "PKIC CBOM tooling",
+      "url": "https://pkic.github.io/cbom/tooling/",
+      "capability": "Compare CBOM interoperability",
+      "measured_parity": null
+    },
+    {
+      "name": "IBM",
+      "url": "https://www.ibm.com/products/quantum-safe",
+      "capability": "Enterprise discovery and migration",
+      "measured_parity": null
+    },
+    {
+      "name": "Keyfactor",
+      "url": "https://www.keyfactor.com/products/cryptographic-discovery-inventory/",
+      "capability": "Inventory and monitoring",
+      "measured_parity": null
+    }
+  ],
+  "acceptance_metrics": "Precision, recall, false negatives by algorithm and purpose, inventory coverage vs scoped population, schema compatibility, remediation retest and labor per asset.",
+  "icp": "Fintech software vendors with crypto migration backlog; PKI or platform leads; MSP/MSSPs with contracted migration work. Exclude buyers asking for unsupported certification or a generic scanner.",
+  "offer_hypothesis": "One application inventory and migration dependency report; fixed price hypothesis US$1,490, follow-on remediation sprint US$4,900; actual scope and cost determine quote.",
+  "upstream_acceptance": "not_run"
+}
