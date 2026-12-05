@@ -1,0 +1,94 @@
+{
+  "schema": "specialist.source-registry.v1",
+  "stream": "PQC-ENGINEERING",
+  "as_of": "2026-12-05",
+  "sources": [
+    {
+      "name": "NIST FIPS 203",
+      "url": "https://csrc.nist.gov/pubs/fips/203/final",
+      "kind": "standard",
+      "as_of": "2026-12-05",
+      "status": "research_reference_recheck_before_action",
+      "received_usd": null
+    },
+    {
+      "name": "NIST migration",
+      "url": "https://www.nccoe.nist.gov/applied-cryptography/migration-to-pqc",
+      "kind": "guidance",
+      "as_of": "2026-12-05",
+      "status": "research_reference_recheck_before_action",
+      "received_usd": null
+    },
+    {
+      "name": "OSFI quantum readiness",
+      "url": "https://www.osfi-bsif.gc.ca/en/risks/technology-cyber-risk-management/technology-risk-bulletin/quantum-readiness-phases-timelines",
+      "kind": "regulatory driver",
+      "as_of": "2026-12-05",
+      "status": "research_reference_recheck_before_action",
+      "received_usd": null
+    },
+    {
+      "name": "GSA RFI",
+      "url": "https://sam.gov/workspace/contract/opp/8a47d58b0f7f466b8538629864666923/view",
+      "kind": "RFI; previously observed deadline 2026-12-07; recheck amendment",
+      "as_of": "2026-12-05",
+      "status": "research_reference_recheck_before_action",
+      "received_usd": null
+    },
+    {
+      "name": "CBOMkit",
+      "url": "https://github.com/cbomkit/cbomkit",
+      "kind": "reuse candidate",
+      "as_of": "2026-12-05",
+      "status": "research_reference_recheck_before_action",
+      "received_usd": null
+    },
+    {
+      "name": "IBM",
+      "url": "https://www.ibm.com/products/quantum-safe",
+      "kind": "benchmark",
+      "as_of": "2026-12-05",
+      "status": "research_reference_recheck_before_action",
+      "received_usd": null
+    },
+    {
+      "name": "Keyfactor",
+      "url": "https://www.keyfactor.com/products/cryptographic-discovery-inventory/",
+      "kind": "benchmark",
+      "as_of": "2026-12-05",
+      "status": "research_reference_recheck_before_action",
+      "received_usd": null
+    },
+    {
+      "name": "CycloneDX CBOM",
+      "url": "https://cyclonedx.org/capabilities/cbom/",
+      "kind": "schema reference",
+      "as_of": "2026-12-05",
+      "status": "research_reference_recheck_before_action",
+      "received_usd": null
+    }
+  ],
+  "commercial": {
+    "buyer": "Fintech engineering, PKI teams, MSP/MSSP and security vendors",
+    "offer_hypothesis": "Scoped cryptographic inventory and migration assessment; implementation sprint after scope qualification.",
+    "status": "unqualified",
+    "collected_usd": null
+  },
+  "workstreams": [
+    {
+      "id": "W01",
+      "objective": "Benchmark a pinned CBOM discovery tool on labeled repository and container fixtures; measure coverage and false negatives.",
+      "status": "proposed_not_dispatched"
+    },
+    {
+      "id": "W02",
+      "objective": "Integrate verified evidence locations and CBOM export; identify unknown population and migration blockers.",
+      "status": "proposed_not_dispatched"
+    },
+    {
+      "id": "W03",
+      "objective": "Deliver one buyer-scoped inventory and migration proposal; independently verify retest before claiming migration.",
+      "status": "proposed_not_dispatched"
+    }
+  ]
+}

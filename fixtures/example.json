@@ -1,0 +1,23 @@
+{
+  "expected_count": 3,
+  "assets": [
+    {
+      "id": "wallet",
+      "purpose": "signature",
+      "algorithm": "ECDSA",
+      "evidence": "lab:1"
+    },
+    {
+      "id": "api",
+      "purpose": "key_establishment",
+      "algorithm": "ML-KEM-768",
+      "evidence": "lab:2"
+    },
+    {
+      "id": "legacy",
+      "purpose": "key_establishment",
+      "algorithm": "unknown",
+      "evidence": "lab:3"
+    }
+  ]
+}
