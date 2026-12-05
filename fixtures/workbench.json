@@ -1,0 +1,26 @@
+{
+  "expected": [
+    {
+      "path": "a.py:1",
+      "purpose": "signature",
+      "algorithm": "RSA"
+    },
+    {
+      "path": "b.py:2",
+      "purpose": "signature",
+      "algorithm": "ECDSA"
+    }
+  ],
+  "detected": [
+    {
+      "path": "a.py:1",
+      "purpose": "signature",
+      "algorithm": "RSA"
+    },
+    {
+      "path": "c.py:3",
+      "purpose": "signature",
+      "algorithm": "RSA"
+    }
+  ]
+}
