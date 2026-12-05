@@ -1,0 +1,50 @@
+name: Native certificate discovery qualification
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/native-qualification.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Generate and inspect isolated real certificates
+        run: |
+          python3 - <<'PY'
+          import json, subprocess, tempfile, pathlib, hashlib
+          from engine import analyze
+          def run(*args):
+              return subprocess.check_output(args,stderr=subprocess.DEVNULL)
+          rows=[]
+          with tempfile.TemporaryDirectory() as tmp:
+              for name, keyargs, expected in [
+                  ("rsa",["-newkey","rsa:2048"],"RSA"),
+                  ("ec",["-newkey","ec","-pkeyopt","ec_paramgen_curve:P-256"],"ECDSA")]:
+                  cert=pathlib.Path(tmp)/(name+".pem")
+                  key=pathlib.Path(tmp)/(name+".key")
+                  run("openssl","req","-x509","-nodes",*keyargs,"-keyout",str(key),"-out",str(cert),"-days","1","-subj","/CN=synthetic.invalid")
+                  text=run("openssl","x509","-in",str(cert),"-noout","-text").decode()
+                  alg="RSA" if "Public Key Algorithm: rsaEncryption" in text else "ECDSA" if "Public Key Algorithm: id-ecPublicKey" in text and "ecdsa-with-SHA" in text else "unknown"
+                  assert alg==expected, (name,alg)
+                  rows.append({"id":name,"purpose":"signature","algorithm":alg,"evidence":"cert-sha256:"+hashlib.sha256(cert.read_bytes()).hexdigest()})
+          result=analyze({"assets":rows,"expected_count":2})
+          assert all(r["status"]=="migration_candidate" for r in result["findings"])
+          pathlib.Path("native-receipt.json").write_text(json.dumps({"mode":"isolated generated certificates","openssl":run("openssl","version").decode().strip(),"analysis":result,"coverage_scope":"two generated certificate fixtures; not network or CBOM discovery"},indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: native-qualification-receipt
+          path: |
+            native-receipt.*
+            upstream-download.sha256
+            upstream-image.json
