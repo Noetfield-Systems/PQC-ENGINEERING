@@ -1,0 +1,52 @@
+{
+  "schema": "specialist.opportunity-registry.v1",
+  "stream": "PQC-ENGINEERING",
+  "as_of": "2026-12-05",
+  "records": [
+    {
+      "id": "pqc-nist",
+      "name": "NIST PQC migration / CBOM",
+      "source_url": "https://pages.nist.gov/nccoe-migration-post-quantum-cryptography/",
+      "type": "market_driver",
+      "status": "guidance_not_buyer",
+      "next_action": "Scope authorized inventory and migration assessment",
+      "verified_award": null,
+      "received_amount": null,
+      "submission_status": "not_submitted"
+    },
+    {
+      "id": "gsa-rfi",
+      "name": "GSA PQC RFI",
+      "source_url": "https://sam.gov/workspace/contract/opp/8a47d58b0f7f466b8538629864666923/view",
+      "type": "procurement_rfi",
+      "status": "deadline_2026-12-07_recheck",
+      "next_action": "Read amendments, exact response route and eligibility; not award",
+      "verified_award": null,
+      "received_amount": null,
+      "submission_status": "not_submitted"
+    },
+    {
+      "id": "osfi",
+      "name": "OSFI quantum readiness",
+      "source_url": "https://www.osfi-bsif.gc.ca/en/risks/technology-cyber-risk-management/technology-risk-bulletin/quantum-readiness-phases-timelines",
+      "type": "market_driver",
+      "status": "guidance_not_purchase",
+      "next_action": "Identify actual financial-sector migration scope",
+      "verified_award": null,
+      "received_amount": null,
+      "submission_status": "not_submitted"
+    },
+    {
+      "id": "galaxy",
+      "name": "Galaxy Bitcoin quantum readiness",
+      "source_url": "https://www.galaxy.com/newsroom/galaxy-launches-bitcoin-quantum-readiness-initiative",
+      "type": "grant",
+      "status": "aggregate_5m_intake_unconfirmed",
+      "next_action": "Qualify application; no award assumed",
+      "verified_award": null,
+      "received_amount": null,
+      "submission_status": "not_submitted"
+    }
+  ],
+  "notes": "Dated research records, not independently refreshed job/award availability; no inferred customer, revenue or grant award."
+}
